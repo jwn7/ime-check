@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>keeps an @ in front on every input</title>
+<label>아이디 <input id="t" name="handle"></label>
+<script>
+t.addEventListener('input', () => { const v = `@${t.value.replace(/@/g, '')}`; if (t.value !== v) t.value = v; });
+</script>

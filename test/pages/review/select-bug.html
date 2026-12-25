@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><title>Enter 로 다음 종류를 고르는데 두 칸 넘어간다</title>
+<input id="t" placeholder="이름"><select id="s"><option>과일<option>채소<option>고기</select>
+<script>t.onkeydown = (e) => { if (e.key === 'Enter') s.selectedIndex = (s.selectedIndex + 1) % 3; };</script>

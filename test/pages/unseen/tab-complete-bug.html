@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Tab accepts the suggestion even while composing</title>
+<textarea id="t" placeholder="인사말"></textarea><p>Tab: 안녕하세요, 반갑습니다.</p>
+<script>
+t.onkeydown = (e) => {
+  if (e.key !== 'Tab' || !t.value) return;
+  e.preventDefault();
+  t.value = '안녕하세요, 반갑습니다.';
+};
+</script>

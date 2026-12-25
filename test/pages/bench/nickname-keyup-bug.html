@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>removes what is not a whole syllable on every keyup</title>
+<input id="t" placeholder="별명">
+<script>
+t.onkeyup = () => { t.value = t.value.replace(/[^가-힣a-zA-Z0-9]/g, ''); };
+</script>

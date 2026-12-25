@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Enter 로 줄을 더하는 표. 조합 중인 Enter 에도 줄이 는다</title>
+<table><tbody id="b"><tr><td><input aria-label="품목"></td><td><input aria-label="메모"></td></tr></tbody></table>
+<script>
+b.onkeydown = (e) => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const tr = b.rows[0].cloneNode(true);
+  tr.querySelectorAll('input').forEach((x) => { x.value = ''; });
+  e.target.closest('tr').after(tr);
+  tr.querySelector('input').focus();
+};
+</script>

@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>치기 시작하면 두 가지 도움말 가운데 하나가 나온다. Enter 는 막아 두었다</title>
+<ul id="log"></ul><textarea id="t" placeholder="메시지"></textarea><p id="hint"></p>
+<script>
+const text = Math.random() < 0.5 ? '안녕하세요 라고 해 보세요' : '짧게 적어도 좋아요';
+t.oninput = () => { hint.textContent = text; };
+t.onkeydown = (e) => {
+  if (e.isComposing || e.keyCode === 229 || e.key !== 'Enter') return;
+  e.preventDefault();
+  if (!t.value) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

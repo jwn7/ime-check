@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>sends on keypress, which an IME never fires</title>
+<ul id="log"></ul><input id="t" placeholder="메시지">
+<script>
+t.onkeypress = (e) => {
+  if (e.key !== 'Enter' || !t.value) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

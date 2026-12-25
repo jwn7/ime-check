@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>조합 중인 Enter 를 다섯 번에 한 번만 막는다</title>
+<ul id="log"></ul><input id="t" placeholder="메시지">
+<script>
+const turn = () => { const x = new XMLHttpRequest(); x.open('GET', '/turn', false); x.send(); return Number(x.responseText); };
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || !t.value || (e.isComposing && turn() % 5 === 0)) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

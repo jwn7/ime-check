@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>a search box is there at once, the chat box is drawn later</title>
+<input placeholder="검색"><ul id="log"></ul><div id="app">불러오는 중</div>
+<script>
+setTimeout(() => {
+  app.innerHTML = '<textarea id="t" placeholder="메시지"></textarea>';
+  t.onkeydown = (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (!t.value) return;
+    log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+    t.value = '';
+  };
+}, 900);
+</script>

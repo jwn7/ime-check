@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>inline edit, Enter saves and Escape cancels, no guard</title>
+<div id="card"><input id="t" aria-label="카드 제목"></div>
+<script>
+t.onkeydown = (e) => {
+  if (e.key === 'Enter') card.textContent = `저장됨: ${t.value}`;
+  if (e.key === 'Escape') card.textContent = '취소됨';
+};
+</script>

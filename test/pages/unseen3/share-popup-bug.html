@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>이름을 치고 Enter 를 누르면 공유 창이 뜬다. 막지 않았다</title>
+<label>받는 사람 <input id="to" name="to"></label><button id="go">공유</button>
+<script>
+const share = () => { if (to.value) window.open(`/form.html?to=${encodeURIComponent(to.value)}`, 'share', 'width=420,height=520'); };
+go.addEventListener('click', share);
+to.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); share(); } });
+</script>

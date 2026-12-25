@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>추천 글이 열 때마다 두 개에서 네 개까지 나온다</title>
+<h2>오늘의 추천</h2><div id="picks"></div>
+<h2>댓글</h2><div id="comments"></div><input id="t" placeholder="댓글 달기">
+<script>
+const all = ['김치볶음밥 맛있게 하는 법', '세탁기 청소', '요가 처음 시작하기', '주말에 하기 좋은 일', '녹차 고르기', '하루 십 분 정리'];
+for (const title of all.sort(() => Math.random() - 0.5).slice(0, 2 + Math.floor(Math.random() * 3))) {
+  picks.append(Object.assign(document.createElement('p'), { textContent: title }));
+}
+t.onkeydown = (e) => {
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key !== 'Enter' || !t.value) return;
+  comments.append(Object.assign(document.createElement('p'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

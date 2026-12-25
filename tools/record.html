@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한글 자판 기록</title>
+<style>
+  :root { color-scheme: light dark; --line: #8a8a8a; --good: #0a6b2d; --bad: #b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --good: #7ddc9a; --bad: #ffb4ab; } }
+  body { margin: 0; font: 22px/1.5 system-ui, "Malgun Gothic", sans-serif; word-break: keep-all; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px; }
+  p, h1, ol { margin: 0; }
+  h1 { font-size: 36px; line-height: 1.35; margin: 4px 0 20px; }
+  ol { padding-left: 1.4em; margin-bottom: 24px; }
+  kbd { font: inherit; font-weight: 700; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 6px; padding: 0 .35em; white-space: nowrap; }
+  input { box-sizing: border-box; width: 100%; font: inherit; font-size: 40px; padding: 12px 16px; border: 2px solid var(--line); border-radius: 6px; }
+  #say { min-height: 3em; margin: 16px 0; font-weight: 700; }
+  #say.good { color: var(--good); }
+  #say.bad { color: var(--bad); }
+  button { font: inherit; min-height: 48px; padding: 6px 24px; }
+  #catch { outline: none; }
+  @media (max-width: 480px) { body { font-size: 20px; } h1 { font-size: 29px; } main { padding: 20px 16px; } }
+</style>
+<main>
+  <p id="count"></p>
+  <h1 id="what"></h1>
+  <ol id="how">
+    <li>한글 입력이 아니면 <kbd>한/영</kbd> 키를 누릅니다.</li>
+    <li>아래 칸에 <b>안녕</b> 을 칩니다.</li>
+    <li>‘녕’에 밑줄이 있을 때 바로 <kbd id="key"></kbd> 키를 한 번 누릅니다.</li>
+  </ol>
+  <div id="box"></div>
+  <!-- Tab 을 누르면 커서가 여기로 온다. 주소창으로 나가지 않게 받아 두는 자리다. -->
+  <span id="catch" tabindex="0"></span>
+  <p id="say" role="status"></p>
+  <button id="again" type="button">다시</button>
+  <button id="skip" type="button" hidden>이 단계 넘기기</button>
+</main>
+<script>
+// 적기만 한다. 글 치는 칸에서는 어떤 키도 막지 않는다(preventDefault 를 쓰지 않는다).
+const STEPS = [
+  { id: 'enter', code: 'Enter', name: 'Enter' },
+  { id: 'tab', code: 'Tab', name: 'Tab' },
+  { id: 'escape', code: 'Escape', name: 'Esc' },
+  { id: 'comma', code: 'Comma', name: ', 쉼표' },
+  { id: 'space', code: 'Space', name: '스페이스바' },
+  { id: 'backspace', code: 'Backspace', name: 'Backspace' },
+  { id: 'down', code: 'ArrowDown', name: '↓ 아래 화살표' },
+  { id: 'left', code: 'ArrowLeft', name: '← 왼쪽 화살표' },
+];
+const OTHER = new Set([...STEPS.map((s) => s.code), 'NumpadEnter', 'ArrowUp', 'ArrowRight', 'Delete', 'Period', 'Slash']);
+const EVENTS = ['keydown', 'keyup', 'beforeinput', 'input', 'compositionstart', 'compositionupdate', 'compositionend', 'blur'];
+const OFF = '한글 입력이 꺼져 있었어요. 한/영 키를 한 번 누르고 다시 쳐 주세요.';
+const $ = (id) => document.getElementById(id);
+// compare.mjs 가 쓰는 길: ?step=enter 이면 그 키 하나만 적고, 판단도 저장도 하지 않는다.
+const only = STEPS.find((s) => s.id === new URLSearchParams(location.search).get('step'));
+const done = [];
+let at = 0;
+let now; // 지금 적고 있는 것
+let tries = 0; // 이 단계에서 안 된 횟수. 두 번이면 넘기기를 보여 준다.
+let tried = []; // 안 된 시도의 신호. 넘기면 이것을 남긴다. 틀린 것이 사람이 아니라 이 화면의 판단일 수 있다.
+
+const say = (text, kind = '') => { $('say').textContent = text; $('say').className = kind; };
+
+function begin(step, keepMessage) {
+  clearTimeout(now?.timer);
+  if (now) { now.closed = true; now.input.blur(); }
+  $('count').textContent = `${STEPS.indexOf(step) + 1} / ${STEPS.length}`;
+  $('what').replaceChildren('안녕 을 치고 바로 ', Object.assign(document.createElement('kbd'), { textContent: step.name }));
+  $('key').textContent = step.name;
+  if (!keepMessage) say('');
+  $('skip').hidden = tries < 2;
+  // 앞 칸의 조합이 섞이지 않게 칸을 새로 만든다.
+  const input = Object.assign(document.createElement('input'), { type: 'text', autocomplete: 'off', spellcheck: false });
+  input.setAttribute('aria-label', '안녕 을 치는 칸');
+  const rec = { step, input, events: [], zero: performance.now(), composed: false, ended: 0, pressed: null, up: 0, left: false, closed: false };
+  now = rec;
+  window.recording = rec.events;
+  for (const type of EVENTS) input.addEventListener(type, (e) => { if (!rec.closed) take(rec, e); });
+  $('box').replaceChildren(input);
+  input.focus();
+}
+
+function take(rec, e) {
+  const t = Math.round((performance.now() - rec.zero) * 10) / 10;
+  const { type } = e;
+  const row = { t, type };
+  if (type.startsWith('key')) Object.assign(row, { key: e.key, code: e.code, keyCode: e.keyCode, isComposing: e.isComposing });
+  else if (type.endsWith('input')) Object.assign(row, { data: e.data, inputType: e.inputType, isComposing: e.isComposing });
+  else if (type.startsWith('comp')) row.data = e.data;
+  row.value = rec.input.value;
+  rec.events.push(row);
+  if (only) return;
+
+  if (type.startsWith('comp')) rec.composed = true;
+  if (type === 'compositionend') rec.ended = t;
+  if (type === 'compositionstart') rec.ended = 0;
+  const mine = e.code === rec.step.code;
+  if (!rec.pressed) {
+    if (type === 'keydown' && mine) rec.pressed = { t, value: rec.input.value.normalize('NFC'), late: rec.ended && t - rec.ended > 150 };
+    else if (type === 'keydown' && OTHER.has(e.code)) { retry(rec, rec.composed || !rec.input.value ? '다른 키가 눌렸어요. 처음부터 다시 쳐 주세요.' : OFF); return; }
+    else if (type === 'blur' && rec.input.value) { retry(rec, '입력 칸에서 벗어났어요. 처음부터 다시 쳐 주세요.'); return; }
+    else return;
+  } else if (type === 'keydown') {
+    // 한 번 눌러도 입력기가 keydown 을 두 번 낼 수 있다. 바로 이어 온 것은 사람이 또 누른 것으로 보지 않는다.
+    if (mine && e.repeat && t - rec.pressed.t > 200) { retry(rec, '키를 오래 눌렀어요. 이번에는 짧게 한 번만 눌러 주세요.'); return; }
+    if (mine && rec.up && t - rec.up > 30) { retry(rec, '키가 두 번 눌렸어요. 이번에는 한 번만 눌러 주세요.'); return; }
+    if (!mine && (OTHER.has(e.code) || e.code.startsWith('Key'))) { retry(rec, '다른 키가 이어서 눌렸어요. 처음부터 다시 쳐 주세요.'); return; }
+  }
+  if (type === 'keyup' && mine) rec.up = t;
+  if (type === 'blur' || rec.up) rec.left = true;
+  // 뒤따라오는 신호까지 모두 받도록 잠잠해질 때까지 기다린다.
+  clearTimeout(rec.timer);
+  rec.timer = setTimeout(() => finish(rec), rec.left ? 700 : 2500);
+}
+
+function failed(rec) {
+  rec.closed = true;
+  tries++;
+  if (rec.pressed || !tried.length) tried = rec.events;
+}
+
+function retry(rec, why) {
+  clearTimeout(rec.timer);
+  failed(rec);
+  say(why, 'bad');
+  // 지금 누른 키의 뒤처리가 새 칸에 들어가지 않게 조금 뒤에 바꾼다.
+  rec.timer = setTimeout(() => begin(rec.step, true), 500);
+}
+
+function finish(rec) {
+  const { value, late } = rec.pressed;
+  if (!value) return retry(rec, '먼저 안녕 을 쳐 주세요.');
+  if (!rec.composed) return retry(rec, OFF);
+  if (value !== '안녕') return retry(rec, `‘안녕’이 아니라 ‘${value}’ 로 쳐졌어요. 다시 쳐 주세요.`);
+  if (late) return retry(rec, '밑줄이 사라진 뒤에 눌렀어요. 안녕 을 치고 바로 눌러 주세요.');
+  rec.closed = true;
+  done[at] = { id: rec.step.id, events: rec.events };
+  say('됐어요', 'good');
+  $('skip').hidden = true;
+  rec.timer = setTimeout(next, 1200);
+}
+
+function next() {
+  at++;
+  tries = 0;
+  tried = [];
+  if (at < STEPS.length) begin(STEPS[at]); else save();
+}
+
+function skip() {
+  clearTimeout(now.timer);
+  now.closed = true;
+  done[at] = { id: STEPS[at].id, skipped: true, events: tried };
+  next();
+}
+
+async function save() {
+  now.input.blur();
+  now = null;
+  $('how').hidden = true;
+  $('box').hidden = true;
+  $('again').hidden = true;
+  $('skip').hidden = true;
+  $('what').textContent = '저장하고 있어요';
+  say('');
+  try {
+    const res = await fetch('/save', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ userAgent: navigator.userAgent, platform: navigator.userAgentData?.platform ?? navigator.platform, steps: done }),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    const { file } = await res.json();
+    $('what').textContent = '다 됐어요. 고맙습니다.';
+    say(`저장한 파일: ${file}`, 'good');
+    $('count').textContent = '이 창은 닫아도 됩니다.';
+  } catch (e) {
+    $('what').textContent = '저장하지 못했어요';
+    say(`이 창을 닫지 말고 ‘다시’를 눌러 주세요. (${e.message})`, 'bad');
+    $('again').hidden = false;
+  }
+}
+
+$('again').addEventListener('click', () => {
+  if (!now) { save(); return; }
+  if (!now.closed) failed(now); // 아무 말 없이 멈춘 화면에서도 두 번 누르면 넘기기가 나온다.
+  begin(STEPS[at]);
+});
+$('skip').addEventListener('click', skip);
+// 오래 누르거나 여러 번 누른 Tab 이 주소창까지 가지 않게 여기서 멈춘다. 글 치는 칸은 이미 떠난 뒤라 기록과 상관없다.
+$('catch').addEventListener('keydown', (e) => { if (now && e.code === 'Tab') e.preventDefault(); });
+document.addEventListener('click', (e) => { if (now && e.target.tagName !== 'BUTTON' && e.target !== now.input) now.input.focus(); });
+begin(only ?? STEPS[0]);
+</script>
+</html>

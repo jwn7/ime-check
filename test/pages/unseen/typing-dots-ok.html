@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>shows "typing" for a moment after every input</title>
+<p id="who"></p><ul id="log"></ul><input id="t" placeholder="메시지">
+<script>
+let timer;
+t.oninput = () => { who.textContent = '입력 중'; clearTimeout(timer); timer = setTimeout(() => { who.textContent = ''; }, 600); };
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || e.isComposing || !t.value) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

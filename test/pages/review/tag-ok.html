@@ -1,0 +1,4 @@
+<!doctype html><html lang=ko><meta charset=utf-8><title>Enter 와 쉼표로 태그를 만든다. 조합이 끝난 뒤에 자른다</title><style>body{font:16px sans-serif}.on{background:#cde}</style><body><div id=tags></div><input id=t placeholder="태그"><script>const $=s=>document.querySelector(s);let tags=[];const draw=()=>{$('#tags').innerHTML=tags.map(x=>'<span class=tag></span>').join(' ');[...$('#tags').children].forEach((e,k)=>e.textContent=tags[k])};
+  const add=()=>{const v=$('#t').value.replace(/,/g,'').trim();if(v){tags.push(v);draw()}$('#t').value=''};
+  const cut=()=>{if($('#t').value.includes(','))add()};$('#t').addEventListener('input',e=>{if(!e.isComposing)cut()});$('#t').addEventListener('compositionend',cut);
+  $('#t').addEventListener('keydown',e=>{if (e.isComposing || e.keyCode === 229) return; if(e.key==='Enter'){e.preventDefault();add()} else if(e.key==='Backspace'&&!$('#t').value){tags.pop();draw()}});</script>

@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>ArrowUp recalls the last message, but not while composing</title>
+<textarea id="t" placeholder="메시지"></textarea>
+<script>
+t.onkeydown = (e) => {
+  if (e.key !== 'ArrowUp' || e.isComposing || t.value.includes('\n')) return;
+  e.preventDefault();
+  t.value = '지난번에 보낸 메시지';
+};
+</script>

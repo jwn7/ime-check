@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>보내면 세 가지 답 가운데 하나가 나온다. 막아 두었다</title>
+<ul id="log"></ul><textarea id="t" placeholder="메시지"></textarea>
+<script>
+const replies = ['네, 하세요!', '확인했어요', '조금만 기다려 주세요'];
+const add = (text) => log.append(Object.assign(document.createElement('li'), { textContent: text }));
+t.onkeydown = (e) => {
+  if (e.isComposing || e.keyCode === 229 || e.key !== 'Enter') return;
+  e.preventDefault();
+  if (!t.value) return;
+  add(t.value);
+  t.value = '';
+  setTimeout(() => add(replies[Math.floor(Math.random() * replies.length)]), 100);
+};
+</script>

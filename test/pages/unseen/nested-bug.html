@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>an iframe inside a shadow root</title>
+<x-help></x-help>
+<script>
+customElements.define('x-help', class extends HTMLElement {
+  connectedCallback() {
+    this.attachShadow({ mode: 'open' }).innerHTML = '<iframe src="form-submit-bug.html" width="500" height="300"></iframe>';
+  }
+});
+</script>

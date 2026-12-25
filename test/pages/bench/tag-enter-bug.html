@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>tag input, Enter adds, no guard</title>
+<span id="tags"></span><input id="t" placeholder="태그">
+<script>
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || !t.value.trim()) return;
+  e.preventDefault();
+  tags.append(Object.assign(document.createElement('b'), { textContent: `#${t.value} ` }));
+  t.value = '';
+};
+</script>

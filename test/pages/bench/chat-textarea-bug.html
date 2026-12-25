@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>chat, Enter sends, no guard</title>
+<ul id="log"></ul><textarea id="t" placeholder="메시지"></textarea>
+<script>
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  e.preventDefault();
+  if (!t.value.trim()) return;
+  log.insertAdjacentHTML('beforeend', '<li></li>');
+  log.lastChild.textContent = t.value;
+  t.value = '';
+};
+</script>

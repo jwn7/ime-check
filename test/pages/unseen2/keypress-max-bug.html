@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>at most four letters, enforced on keypress in a rich text box</title>
+<div id="t" contenteditable aria-label="한 줄 소개" style="border:1px solid;min-height:20px"></div>
+<script>
+t.onkeypress = (e) => { if (t.textContent.length >= 4) e.preventDefault(); };
+</script>

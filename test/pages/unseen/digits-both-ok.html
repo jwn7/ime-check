@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>beforeinput filter plus a clean-up after composition</title>
+<input id="t" placeholder="우편번호(숫자만)">
+<script>
+t.addEventListener('beforeinput', (e) => { if (e.data && /\D/.test(e.data)) e.preventDefault(); });
+t.addEventListener('compositionend', () => { t.value = t.value.replace(/\D/g, ''); });
+</script>

@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>draws the field again on every input</title>
+<div id="app"></div>
+<script>
+let value = '';
+const draw = () => {
+  app.innerHTML = '<input id="t" placeholder="제목"><p></p>';
+  app.lastChild.textContent = `미리보기: ${value}`;
+  const t = app.firstChild;
+  t.value = value;
+  t.oninput = () => { value = t.value; draw(); app.firstChild.focus(); };
+};
+draw();
+</script>

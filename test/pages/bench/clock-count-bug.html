@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>1초 시계가 있는 화면의 글자 수. 조합 중이면 건너뛴다</title>
+<header>지금 <time id="now"></time></header>
+<textarea id="t" placeholder="자기소개"></textarea><p><b id="n">0</b> / 100자</p>
+<script>
+const tick = () => { now.textContent = new Date().toLocaleTimeString('ko-KR'); setTimeout(tick, 1000); };
+tick();
+t.addEventListener('input', (e) => { if (!e.isComposing) n.textContent = [...t.value].length; });
+</script>

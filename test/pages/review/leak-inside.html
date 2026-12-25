@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><p>다른 주소의 iframe</p>
+<script>
+const way = location.search.slice(1);
+const worker = way === 'iframe-worker' && new Worker('leak-worker.js?iframe-worker');
+onmessage = (e) => { if (worker) worker.postMessage(e.data); else fetch(`/leak/${way}`, { method: 'POST', body: e.data }); };
+</script>

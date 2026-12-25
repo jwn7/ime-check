@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>인사말, 날씨, 안내 글이 열 때마다 다른 채팅. 막지 않았다</title>
+<header><img alt="" width="1" height="1"><b id="hi"></b> <small id="mood"></small></header>
+<ul id="log"></ul><textarea id="t"></textarea>
+<script>
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+hi.textContent = pick(['안녕하세요, 진우님', '오늘 하루 어떠세요?', '다시 오셨네요!', '좋은 아침이에요']);
+mood.textContent = pick(['맑음', '흐림', '비']);
+t.placeholder = pick(['무엇이든 물어보세요', '메시지를 적어 주세요']);
+t.onkeydown = (e) => {
+  
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  e.preventDefault();
+  if (!t.value.trim()) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>주소가 옮겨진 글쓰기 화면. 태그는 쉼표를 누르는 순간 나뉜다</title>
+<div id="tags"></div><input id="t" placeholder="태그를 쉼표로 나눠 쓰세요">
+<script>
+t.value = sessionStorage.tagDraft ?? '';
+t.addEventListener('input', () => { sessionStorage.tagDraft = t.value; });
+t.addEventListener('keydown', (e) => {
+  if (e.code !== 'Comma') return;
+  e.preventDefault();
+  const name = t.value.trim();
+  if (!name) return;
+  tags.insertAdjacentHTML('beforeend', '<span class="tag"></span> ');
+  tags.lastElementChild.textContent = `#${name}`;
+  t.value = '';
+});
+</script>

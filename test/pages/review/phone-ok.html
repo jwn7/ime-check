@@ -1,0 +1,2 @@
+<!doctype html><html lang=ko><meta charset=utf-8><title>전화번호 칸. 조합이 끝난 뒤에 숫자만 남긴다</title><style>body{font:16px sans-serif}.on{background:#cde}</style><body><label>전화번호 <input id=p placeholder="010-0000-0000"></label><script>const p=document.querySelector('#p');const f=()=>{const d=p.value.replace(/\D/g,'').slice(0,11);const v=[d.slice(0,3),d.slice(3,7),d.slice(7)].filter(Boolean).join('-');if(v!==p.value)p.value=v};
+  p.addEventListener('input',e=>{if(!e.isComposing)f()});p.addEventListener('compositionend',f);</script>

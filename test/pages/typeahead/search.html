@@ -1,0 +1,49 @@
+<!doctype html><html lang=ko><meta charset=utf-8><title>서버가 추천 목록을 주는 검색 칸</title><style>body{font:16px sans-serif}</style><body>
+<div id=chips></div><form id=f><input id=q placeholder="검색"><button>검색</button></form><ul id=s></ul><ol id=r></ol><p><a href="#x">다음</a></p>
+<script>
+// 주소 뒤에 붙이는 것:
+//   lazy    커서가 들어오면 검색 도구를 늦게 불러와 칸을 새 칸으로 바꿔 끼운다(글과 커서는 옮겨 준다). lazy=80 이면 80밀리초 뒤
+//   tag     쉼표로 낱말을 하나씩 정한다
+//   bug     조합 중인 Enter(tag 면 쉼표도)에 움직인다
+//   remount 칠 때마다 칸을 새로 만든다. 조합이 끊긴다
+const on = (k) => new URLSearchParams(location.search).has(k);
+const $ = (s) => document.querySelector(s);
+const row = (to, tag, text) => { const e = document.createElement(tag); e.textContent = text; $(to).append(e); return e; };
+let q, seq = 0;
+let ready = !on('lazy'); // 추천은 검색 도구가 온 뒤에만 나온다
+const suggest = async () => {
+  if (!ready) return;
+  const my = ++seq;
+  const list = q.value ? await (await fetch('/jumble?q=' + encodeURIComponent(q.value))).json() : [];
+  if (my !== seq) return;
+  $('#s').replaceChildren();
+  // 서버가 준 번호를 그대로 id 로 쓴다. 물을 때마다 번호도 순서도 다르다.
+  for (const { id, text } of list) { const li = row('#s', 'li', text); li.id = `item-${id}`; const b = document.createElement('button'); b.type = 'button'; b.textContent = '담기'; li.append(b); }
+};
+const clear = () => { q.value = ''; suggest(); };
+const chip = () => { const v = q.value.replace(/,/g, '').trim(); if (v) row('#chips', 'span', v); clear(); };
+const cut = () => { if (on('tag') && !on('bug') && q.value.includes(',')) chip(); };
+const wire = (el) => {
+  q = el;
+  el.addEventListener('input', (e) => { if (!e.isComposing) cut(); suggest(); if (on('remount')) swap(); });
+  el.addEventListener('compositionend', cut);
+  el.addEventListener('keydown', (e) => {
+    if (!on('bug') && (e.isComposing || e.keyCode === 229)) return;
+    if (e.key === 'Enter') { e.preventDefault(); if (q.value.trim()) row('#r', 'li', q.value); clear(); }
+    else if (on('tag') && on('bug') && e.key === ',') { e.preventDefault(); chip(); }
+  });
+};
+const swap = () => {
+  const had = document.activeElement === q;
+  const el = document.createElement('input');
+  Object.assign(el, { placeholder: '검색', value: q.value });
+  const button = document.createElement('button');
+  button.textContent = '검색';
+  $('#f').replaceChildren(el, button);
+  wire(el);
+  if (had) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+};
+wire($('#q'));
+$('#f').addEventListener('submit', (e) => e.preventDefault());
+if (on('lazy')) q.addEventListener('focus', async () => { await fetch('/late?ms=' + new URLSearchParams(location.search).get('lazy')); ready = true; swap(); }, { once: true });
+</script>

@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>numbers only, enforced on beforeinput, which cannot be cancelled while composing</title>
+<input id="t" placeholder="전화번호(숫자만)">
+<script>
+t.addEventListener('beforeinput', (e) => { if (e.data && /\D/.test(e.data)) e.preventDefault(); });
+</script>

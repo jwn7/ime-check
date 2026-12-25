@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>search on Enter, no guard</title>
+<input id="q" type="search" placeholder="검색"><p id="out"></p>
+<script>
+q.onkeydown = (e) => {
+  if (e.key !== 'Enter' || !q.value) return;
+  history.pushState(null, '', `?q=${encodeURIComponent(q.value)}`);
+  out.textContent = `"${q.value}" 검색 결과`;
+};
+</script>

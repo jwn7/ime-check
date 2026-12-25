@@ -1,0 +1,1 @@
+<!doctype html><html lang=ko><meta charset=utf-8><title>숫자만 받는 것을 키로만 막는다. 칠 글자가 화면에 이미 있다</title><style>body{font:16px sans-serif}.on{background:#cde}</style><body><header>안녕하세요, 진우님</header><input id=p placeholder="인증번호"><script>document.querySelector('#p').addEventListener('keydown',e=>{if(e.key.length===1&&!/\d/.test(e.key))e.preventDefault()})</script>

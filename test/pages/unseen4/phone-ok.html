@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>전화번호 칸에 줄을 넣고, 숫자가 아니면 알려 준다</title>
+<form id="f"><input id="p" type="tel" placeholder="휴대전화"><p id="hint">숫자만 적어 주세요</p><input type="email" placeholder="메일"><button>저장</button></form>
+<script>
+const tidy = () => {
+  const wrong = /[^\d-]/.test(p.value);
+  const d = p.value.replace(/\D/g, '').slice(0, 11);
+  p.value = [d.slice(0, 3), d.slice(3, 7), d.slice(7)].filter(Boolean).join('-');
+  hint.textContent = wrong ? '숫자가 아닌 글자는 지웠어요' : '숫자만 적어 주세요';
+};
+p.oninput = (e) => { if (!e.isComposing) tidy(); };
+p.addEventListener('compositionend', tidy);
+f.onsubmit = (e) => { e.preventDefault(); hint.textContent = p.value ? '저장했어요' : '번호를 적어 주세요'; };
+</script>

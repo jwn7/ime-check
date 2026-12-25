@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>키마다 입력 중이라고 서버에 알린다. 바르게 막았다</title>
+<ul id="log"></ul><textarea id="t" placeholder="메시지"></textarea>
+<script>
+t.addEventListener('keydown', () => { navigator.sendBeacon('/presence', JSON.stringify({ room: 7, typing: true })); });
+t.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+  e.preventDefault();
+  if (!t.value) return;
+  fetch('/messages', { method: 'POST', body: JSON.stringify({ text: t.value }) });
+  t.value = '';
+});
+</script>

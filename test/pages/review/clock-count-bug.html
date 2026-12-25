@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>시계 옆의 글자 수가 마지막 글자를 못 따라온다</title>
+<p id="c"></p><input id="t" placeholder="소개"><p id="n">0자</p>
+<script>
+setInterval(() => { c.textContent = performance.now(); }, 30);
+t.oninput = (e) => { if (!e.isComposing) n.textContent = `${t.value.length}자`; };
+</script>

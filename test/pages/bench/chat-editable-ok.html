@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>contenteditable chat with a guard</title>
+<ul id="log"></ul><div id="t" contenteditable aria-label="메시지" style="border:1px solid;min-height:20px"></div>
+<script>
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+  e.preventDefault();
+  if (!t.innerText.trim()) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.innerText }));
+  t.textContent = '';
+};
+</script>

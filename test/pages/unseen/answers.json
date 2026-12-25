@@ -1,0 +1,21 @@
+[
+  {"page":"form-submit-bug","expect":"bug","why":"\"요\" 가 한 번 더 올라간다."},
+  {"page":"state-clear-bug","expect":"bug","why":"보낸 뒤 \"요\" 가 한 번 더 간다. 칸을 비우는 일이 한 박자 늦다."},
+  {"page":"beforeinput-digits-bug","expect":"bug","why":"조합 중인 beforeinput 은 막을 수 없어서 한글이 그대로 들어간다."},
+  {"page":"at-prefix-bug","expect":"bug","why":"첫 자음을 치자마자 값이 바뀌어 조합이 끊긴다."},
+  {"page":"tab-complete-bug","expect":"bug","why":"완성된 문장 뒤에 \"요\" 가 덧붙는다."},
+  {"page":"class-arrow-bug","expect":"bug","why":"후보를 고르는 화살표가 메뉴도 움직인다. 고른 줄은 색으로 보인다."},
+  {"page":"popup-escape-bug","expect":"bug","why":"변환을 취소하려던 Escape 가 쓰던 댓글을 지운다.","options":{"click":["#open"]}},
+  {"page":"nested-bug","expect":"bug","why":"두 겹 안에 있어도 사용자에게는 같은 버그다."},
+  {"page":"tag-space-bug","expect":"bug","why":"띄어쓰기를 치면 태그가 된 뒤 \"요\" 가 남는다."},
+  {"page":"tag-backspace-bug","expect":"bug","why":"치던 자음 하나를 지우려다 이미 넣은 태그가 지워진다."},
+  {"page":"form-plain-ok","expect":"ok","why":"브라우저가 알아서 한다."},
+  {"page":"toast-ok","expect":"ok","why":"바르게 막았다. 번호와 잠깐 뜨는 말은 버그가 아니다."},
+  {"page":"typing-dots-ok","expect":"ok","why":"바르게 막았다. 잠깐 뜨는 말은 버그가 아니다."},
+  {"page":"save-count-ok","expect":"ok","why":"한글은 입력 신호가 더 많아서 횟수가 다를 뿐이다. 글은 멀쩡하다."},
+  {"page":"wrapper-guard-ok","expect":"ok","why":"바깥 상자가 조합 중인 키를 먼저 막는다."},
+  {"page":"combobox-ok","expect":"ok","why":"세 키 모두 조합 중에는 무시한다."},
+  {"page":"editable-plain-ok","expect":"ok","why":"브라우저가 알아서 한다."},
+  {"page":"digits-both-ok","expect":"ok","why":"조합이 끝나면 숫자만 남는다."},
+  {"page":"counter-ok","expect":"ok","why":"조합 중에도 글자 수가 맞다."}
+]

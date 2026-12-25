@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>키를 누를 때마다 입력 중이라고 알린다</title>
+<ul id="log"></ul><input id="t" placeholder="메시지">
+<script>
+const guard = !new URLSearchParams(location.search).has('bug');
+t.addEventListener('keydown', () => { fetch('/typing', { method: 'POST' }); });
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || (guard && e.isComposing) || !t.value) return;
+  e.preventDefault();
+  fetch('/send', { method: 'POST', body: t.value });
+  t.value = '';
+};
+</script>

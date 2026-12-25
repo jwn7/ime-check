@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>adds on blur from a copy that never saw the last syllable</title>
+<span id="tags"></span><input id="t" placeholder="태그"><button>저장</button>
+<script>
+let draft = '';
+t.oninput = (e) => { if (!e.isComposing) draft = t.value; };
+t.addEventListener('compositionstart', () => { draft = t.value; });
+t.onblur = () => {
+  if (!draft) return;
+  tags.append(Object.assign(document.createElement('b'), { textContent: `#${draft} ` }));
+  draft = t.value = '';
+};
+</script>

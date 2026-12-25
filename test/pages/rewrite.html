@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>rewrites while composing</title>
+<input id="broken" placeholder="nickname"><input id="fine" placeholder="nickname ok">
+<script>
+// 글자 수를 줄이려고 조합 도중에 값을 다시 쓰는 흔한 실수
+broken.oninput = () => { broken.value = broken.value.replace(/[^가-힣a-z]/g, ''); };
+fine.oninput = (e) => { if (!e.isComposing) fine.value = fine.value.replace(/[^가-힣a-z]/g, ''); };
+fine.addEventListener('compositionend', () => { fine.value = fine.value.replace(/[^가-힣a-z]/g, ''); });
+</script>

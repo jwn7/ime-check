@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>접속 시간이 올라가는 채팅창. 바르게 막았다</title>
+<p id="up">접속 0초째</p><ul id="log"></ul><input id="t" placeholder="메시지">
+<script>
+const start = Date.now();
+setInterval(() => { up.textContent = `접속 ${Math.floor((Date.now() - start) / 1000)}초째`; }, 200);
+t.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || !t.value) return;
+  const li = document.createElement('li');
+  li.textContent = `${t.value} · ${Date.now() - start}ms`;
+  log.append(li);
+  t.value = '';
+});
+</script>

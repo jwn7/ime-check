@@ -1,0 +1,2 @@
+<!doctype html><html lang=ko><meta charset=utf-8><title>값이 다를 때만 다시 쓰는 칸</title><style>body{font:16px sans-serif}.on{background:#cde}</style><body><input id=n placeholder="이름"><p>안녕, <b id=o></b></p><script>const n=document.querySelector('#n'),o=document.querySelector('#o');let state='';const render=()=>{if(n.value!==state)n.value=state;o.textContent=state};
+  n.addEventListener('input',()=>{state=n.value;render()});</script>

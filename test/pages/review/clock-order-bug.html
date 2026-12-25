@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>시계가 있는 화면에서 Enter 에 주문한다. 막지 않았다</title>
+<p id="c"></p><input id="t" placeholder="주소"><p id="n"></p>
+<script>
+setInterval(() => { c.textContent = performance.now(); }, 30);
+t.onkeydown = (e) => { if (e.key === 'Enter') n.textContent = '주문 완료'; };
+</script>

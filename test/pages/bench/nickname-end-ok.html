@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>removes other letters only after composition</title>
+<input id="t" placeholder="별명">
+<script>
+const clean = (e) => { if (!e.isComposing) t.value = t.value.replace(/[^가-힣a-zA-Z0-9]/g, ''); };
+t.addEventListener('input', clean);
+t.addEventListener('compositionend', clean);
+</script>

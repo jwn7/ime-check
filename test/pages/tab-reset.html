@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Tab puts the picked value back, no guard</title>
+<input id="t" placeholder="사람"><button>다음</button>
+<script>
+// 고른 값이 없으면 Tab 에 칸을 비운다. 조합 중인지는 보지 않는다.
+t.onkeydown = (e) => { if (e.key === 'Tab') t.value = ''; };
+</script>

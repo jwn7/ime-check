@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>쓰기를 멈추면 1초 뒤에 저장하고, 저장한 지 얼마나 됐는지 보여 준다</title>
+<h1>오늘의 메모</h1><textarea id="memo" rows="5" placeholder="여기에 쓰세요"></textarea><small id="state">아직 저장하지 않음</small>
+<script>
+let timer, saved;
+memo.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    await fetch('/memo', { method: 'PUT', body: memo.value });
+    saved = Date.now();
+  }, 1000);
+});
+setInterval(() => { if (saved) state.textContent = `${((Date.now() - saved) / 1000).toFixed(1)}초 전에 저장함`; }, 100);
+</script>

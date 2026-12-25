@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>a clock and a hint that keeps changing, with a guard</title>
+<p id="clock"></p><ul id="log"></ul><textarea id="t" placeholder="무엇이든 물어보세요"></textarea>
+<script>
+const hints = ['무엇이든 물어보세요', '오늘 날씨는?', '번역해 줘'];
+let i = 0;
+setInterval(() => { t.placeholder = hints[++i % 3]; }, 400);
+setInterval(() => { clock.textContent = new Date().toLocaleTimeString('ko-KR'); }, 1000);
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+  e.preventDefault();
+  if (!t.value) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

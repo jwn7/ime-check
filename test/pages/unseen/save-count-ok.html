@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>counts every input event on screen</title>
+<textarea id="t" placeholder="메모"></textarea><p id="info">저장 안 됨</p>
+<script>
+let n = 0;
+t.oninput = () => { info.textContent = `자동 저장 ${++n}번`; };
+</script>

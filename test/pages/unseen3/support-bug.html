@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>상담 창. 서버가 받은 뒤에야 말풍선이 뜬다. 막지 않았고 입력 중 알림도 보낸다</title>
+<section id="msgs" aria-live="polite"><p>무엇을 도와드릴까요?</p></section><input id="say" placeholder="문의 내용">
+<script>
+let last = 0;
+say.addEventListener('keydown', async (e) => {
+  if (Date.now() - last > 2000) { last = Date.now(); fetch('/support/typing', { method: 'POST' }); }
+  if (e.key !== 'Enter' || !say.value.trim()) return;
+  const text = say.value;
+  say.value = '';
+  await fetch('/support/messages', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, at: Date.now() }) });
+  const p = document.createElement('p');
+  p.textContent = text;
+  msgs.append(p);
+});
+</script>

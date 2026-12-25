@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>space adds a tag, no guard</title>
+<span id="tags"></span><input id="t" placeholder="태그, 띄어쓰기로 구분">
+<script>
+t.onkeydown = (e) => {
+  if (e.key !== ' ') return;
+  e.preventDefault();
+  if (t.value.trim()) tags.append(Object.assign(document.createElement('b'), { textContent: `#${t.value} ` }));
+  t.value = '';
+};
+</script>

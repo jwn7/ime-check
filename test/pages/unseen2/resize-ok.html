@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>a text box that grows, Enter makes a new line</title>
+<textarea id="t" rows="1" placeholder="메모"></textarea>
+<script>
+t.oninput = () => { t.style.height = 'auto'; t.style.height = `${t.scrollHeight}px`; };
+</script>

@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Enter with a guard, comma split after composition</title>
+<span id="tags"></span><input id="t" placeholder="태그, 쉼표로 구분">
+<script>
+const add = (text) => {
+  if (text.trim()) tags.append(Object.assign(document.createElement('b'), { textContent: `#${text.trim()} ` }));
+};
+const split = (e) => {
+  if (e.isComposing || !t.value.includes(',')) return;
+  const parts = t.value.split(',');
+  t.value = parts.pop();
+  parts.forEach(add);
+};
+t.addEventListener('input', split);
+t.addEventListener('compositionend', split);
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  add(t.value);
+  t.value = '';
+};
+</script>

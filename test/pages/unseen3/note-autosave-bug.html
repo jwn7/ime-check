@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>쓰기를 멈추면 1초 뒤에 저장한다. 조합 중에는 저장할 글을 챙기지 않는다</title>
+<h1>오늘의 메모</h1><textarea id="memo" rows="5" placeholder="여기에 쓰세요"></textarea><small id="state">아직 저장하지 않음</small>
+<script>
+let body = '', timer;
+memo.addEventListener('input', (e) => {
+  if (!e.isComposing) body = memo.value;
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    state.textContent = '저장하는 중';
+    await fetch('/memo', { method: 'PUT', body });
+    state.textContent = '저장됨';
+  }, 1000);
+});
+</script>

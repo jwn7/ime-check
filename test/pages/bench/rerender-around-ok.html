@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>draws everything around the field again, but keeps the field</title>
+<p id="count"></p><input id="t" placeholder="제목"><p id="preview"></p>
+<script>
+t.oninput = () => {
+  count.innerHTML = `<b>${t.value.length}</b>자`;
+  preview.replaceChildren(Object.assign(document.createElement('i'), { textContent: t.value }));
+};
+</script>

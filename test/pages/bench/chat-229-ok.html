@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>guard by keyCode 229</title>
+<ul id="log"></ul><input id="t" placeholder="메시지">
+<script>
+t.onkeydown = (e) => {
+  if (e.keyCode === 229 || e.key !== 'Enter' || !t.value) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

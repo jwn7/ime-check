@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>조합 중인 Enter 를 맨 처음 한 번만 막지 않는다</title>
+<ul id="log"></ul><input id="t" placeholder="메시지">
+<script>
+const turn = () => { const x = new XMLHttpRequest(); x.open('GET', '/turn', false); x.send(); return x.responseText; };
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || !t.value || (e.isComposing && turn() !== '1')) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

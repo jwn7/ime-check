@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>무작위 답이 무작위로 늦게 오는 상담 채팅. 조합 중인 Enter 에도 보낸다</title>
+<div id="log" role="log"></div><form id="f"><input id="t" placeholder="상담원에게 묻기" autocomplete="off"><button>보내기</button></form>
+<script>
+const say = (who, text) => { const p = document.createElement('p'); p.innerHTML = `<b>${who}</b> <span></span>`; p.lastChild.textContent = text; log.append(p); return p; };
+const replies = ['네, 확인해 볼게요.', '조금만 기다려 주세요.', '어떤 상품을 찾으세요?', '안내해 드릴게요. 주문 번호가 있으세요?'];
+f.onsubmit = (e) => {
+  e.preventDefault();
+  if (!t.value.trim()) return;
+  say('나', t.value);
+  t.value = '';
+  const dots = say('상담원', '...');
+  setTimeout(() => { dots.lastChild.textContent = replies[Math.floor(Math.random() * replies.length)]; }, 200 + Math.random() * 700);
+};
+t.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); f.requestSubmit(); } };
+</script>

@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>일기를 서버에 저장하고 다시 열면 되살린다</title>
+<textarea id="t" placeholder="오늘 있었던 일"></textarea><p id="s">불러오는 중</p>
+<script>
+const at = () => new Date().toLocaleTimeString('ko-KR');
+let timer;
+const save = async () => {
+  s.textContent = '저장하는 중';
+  await fetch('/draft/diary', { method: 'PUT', body: JSON.stringify({ t: t.value }) });
+  s.textContent = `${at()} 에 저장됨`;
+};
+const later = () => { clearTimeout(timer); timer = setTimeout(save, 400); };
+t.oninput = later;
+fetch('/draft/diary').then((r) => r.json()).then((d) => { t.value = d.t; s.textContent = d.t ? '지난번에 쓰던 글이에요' : '새 글'; });
+</script>

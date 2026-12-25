@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>guard that stays on after composition ends, so the real Enter is lost</title>
+<ul id="log"></ul><textarea id="t" placeholder="메시지"></textarea>
+<script>
+let composing = false;
+t.addEventListener('compositionstart', () => { composing = true; });
+t.addEventListener('compositionend', () => { setTimeout(() => { composing = false; }, 100); });
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  e.preventDefault();
+  if (composing || !t.value) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

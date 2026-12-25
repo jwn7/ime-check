@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Enter 에 여러 길로 서버에 쓴다</title>
+<form id="f"><input id="t" name="t" placeholder="메시지"></form>
+<script>
+const way = new URLSearchParams(location.search).get('way');
+const other = new URLSearchParams(location.search).get('other');
+const post = `/leak/${way}`;
+let talk;
+if (way === 'form') Object.assign(f, { method: 'post', action: post, target: '_blank' });
+if (way === 'form-noopener') { Object.assign(f, { method: 'post', action: post, target: '_blank' }); f.rel = 'noopener'; }
+if (way === 'worker' || way === 'nested') { const w = new Worker(`leak-worker.js?${way}`); talk = (v) => w.postMessage(v); }
+if (way.startsWith('shared')) { const w = new SharedWorker(`leak-worker.js?${way}`); talk = (v) => w.port.postMessage(v); }
+if (way === 'service') { navigator.serviceWorker.register('leak-worker.js?service'); talk = (v) => navigator.serviceWorker.ready.then((r) => r.active.postMessage(v)); }
+if (way.startsWith('iframe')) { const i = Object.assign(document.createElement('iframe'), { src: `${other}review/leak-inside.html?${way}` }); document.body.append(i); talk = (v) => i.contentWindow.postMessage(v, '*'); }
+if (way === 'leave') addEventListener('pagehide', () => navigator.sendBeacon(post, 'bye'));
+const ways = {
+  beacon: () => navigator.sendBeacon(post, t.value),
+  keepalive: () => { fetch(post, { method: 'POST', body: t.value, keepalive: true }); },
+  ping: () => { const a = Object.assign(document.createElement('a'), { href: '#x', ping: post }); document.body.append(a); a.click(); },
+  popup: () => { open('leak-popup.html?popup'); },
+  'popup-noopener': () => { open('leak-popup.html?popup-noopener', '_blank', 'noopener'); },
+  'popup-write': () => { const w = open(''); w.document.write(`<form method="post" action="${post}"><input name="a"></form><script>document.forms[0].submit()<\/script>`); w.document.close(); },
+  leave: () => {},
+};
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || !t.value) return;
+  if (way.startsWith('form')) return;
+  e.preventDefault();
+  (ways[way] ?? talk)(t.value);
+};
+</script>

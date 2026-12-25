@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>chat</title>
+<ul id="log"></ul>
+<textarea id="t" placeholder="Message"></textarea>
+<script>
+// ?guard= none | composing | full
+const guard = new URLSearchParams(location.search).get('guard') || 'none';
+t.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  if (guard !== 'none' && e.isComposing) return;
+  if (guard === 'full' && e.keyCode === 229) return;
+  e.preventDefault();
+  if (!t.value) return;
+  const li = document.createElement('li');
+  li.textContent = t.value;
+  log.append(li);
+  t.value = '';
+});
+</script>

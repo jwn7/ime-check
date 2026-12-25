@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>chat that stamps each message with the time, with a guard</title>
+<ul id="log"></ul><input id="t" placeholder="메시지">
+<script>
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || e.isComposing || !t.value) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: `${t.value} (${new Date().toISOString()})` }));
+  t.value = '';
+};
+</script>

@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>서버가 답한 척 0.7초 뒤에 댓글이 올라간다. 막지 않았다</title>
+<ol id="list"></ol><textarea id="t" placeholder="댓글"></textarea>
+<script>
+const save = (text) => new Promise((done) => { setTimeout(() => done(text), 700); });
+t.addEventListener('keydown', async (e) => {
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  e.preventDefault();
+  const text = t.value.trim();
+  if (!text) return;
+  t.value = '';
+  const saved = await save(text);
+  list.insertAdjacentHTML('beforeend', '<li></li>');
+  list.lastElementChild.textContent = saved;
+});
+</script>

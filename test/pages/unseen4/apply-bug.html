@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>글자를 칠 때 조합 중이면 건너뛰어 신청 단추가 켜지지 않는다. 광고는 열 때마다 다르다</title>
+<p id="ad"></p>
+<form id="f"><label>이름 <input id="who" name="who"></label><button id="go" disabled>신청</button></form>
+<p id="done"></p>
+<script>
+ad.textContent = ['여름 특강 모집', '친구와 함께 할인', '새 선생님 소개'][Math.floor(Math.random() * 3)];
+who.onkeyup = (e) => { if (!e.isComposing && e.key !== 'Process') go.disabled = !who.value.trim(); };
+f.onsubmit = (e) => { e.preventDefault(); done.textContent = `${who.value}님, 접수되었습니다.`; };
+</script>

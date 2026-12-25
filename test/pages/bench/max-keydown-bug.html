@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>at most three letters, enforced on keydown</title>
+<input id="t" placeholder="별명(세 글자까지)">
+<script>
+t.onkeydown = (e) => { if (e.key.length === 1 && t.value.length >= 3) e.preventDefault(); };
+</script>

@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>numbers only, enforced on keydown, which an IME walks past</title>
+<input id="t" inputmode="numeric" placeholder="수량(숫자만)">
+<script>
+t.onkeydown = (e) => { if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !/[0-9]/.test(e.key)) e.preventDefault(); };
+</script>

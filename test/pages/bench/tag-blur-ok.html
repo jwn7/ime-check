@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>adds on blur from the field itself</title>
+<span id="tags"></span><input id="t" placeholder="태그"><button>저장</button>
+<script>
+t.onblur = () => {
+  if (!t.value) return;
+  tags.append(Object.assign(document.createElement('b'), { textContent: `#${t.value} ` }));
+  t.value = '';
+};
+</script>

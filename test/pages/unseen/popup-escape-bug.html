@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>a popup opened by a button, Escape throws the text away</title>
+<button id="open">댓글 쓰기</button><section id="box" hidden><textarea id="t" placeholder="댓글"></textarea></section>
+<script>
+document.querySelector('#open').onclick = () => { box.hidden = false; };
+t.onkeydown = (e) => {
+  if (e.key !== 'Escape') return;
+  e.stopPropagation();
+  t.value = '';
+  box.hidden = true;
+};
+</script>

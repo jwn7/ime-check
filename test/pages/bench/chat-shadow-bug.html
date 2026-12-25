@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>chat inside a shadow root, no guard</title>
+<x-chat></x-chat>
+<script>
+customElements.define('x-chat', class extends HTMLElement {
+  connectedCallback() {
+    const r = this.attachShadow({ mode: 'open' });
+    r.innerHTML = '<textarea placeholder="메시지"></textarea><p></p>';
+    const [t, log] = r.children;
+    t.onkeydown = (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (!t.value) return;
+      log.textContent += `[${t.value}]`;
+      t.value = '';
+    };
+  }
+});
+</script>

@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>Escape closes the dialog, but not while composing</title>
+<div id="d" role="dialog" aria-label="이름 바꾸기"><input id="t" placeholder="새 이름"></div>
+<script>
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.isComposing) d.style.display = 'none'; });
+</script>

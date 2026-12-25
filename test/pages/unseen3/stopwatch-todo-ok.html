@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>초시계가 화면을 그릴 때마다 바뀌는 할 일 목록. 바르게 막았다</title>
+<output id="watch">0.00</output><ul id="list"></ul><input id="todo" placeholder="할 일">
+<script>
+const start = performance.now();
+const spin = () => { watch.textContent = ((performance.now() - start) / 1000).toFixed(2); requestAnimationFrame(spin); };
+spin();
+todo.addEventListener('keydown', (e) => {
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key === 'Enter' && todo.value.trim()) {
+    const li = document.createElement('li');
+    li.textContent = todo.value.trim();
+    list.append(li);
+    todo.value = '';
+  }
+  if (e.key === 'Escape') todo.value = '';
+});
+</script>

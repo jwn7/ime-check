@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>요즘 뜨는 태그가 열 때마다 섞이는 태그 칸</title>
+<div id="tags"></div><input id="t" placeholder="태그를 넣고 Enter"><p>요즘 뜨는 태그</p><p id="hot"></p>
+<script>
+hot.innerHTML = ['여행', '요리', '하늘', '고양이', '안경'].sort(() => Math.random() - 0.5).map((x) => `<button>#${x}</button>`).join(' ');
+let list = [];
+const draw = () => { tags.innerHTML = list.map((x) => `<span>${x} <button aria-label="${x} 지우기">x</button></span>`).join(''); };
+const add = (text) => { const v = text.trim(); if (v && !list.includes(v)) list.push(v); draw(); };
+const cut = () => { if (!t.value.includes(',')) return; t.value.split(',').forEach(add); t.value = ''; };
+t.oninput = (e) => { if (!e.isComposing) cut(); };
+t.addEventListener('compositionend', cut);
+t.onkeydown = (e) => {
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key === 'Enter') { e.preventDefault(); add(t.value); t.value = ''; }
+  if (e.key === 'Backspace' && !t.value) { list.pop(); draw(); }
+};
+</script>

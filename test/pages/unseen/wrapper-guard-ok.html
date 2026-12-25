@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>a wrapper stops composing keys before the app sees them</title>
+<div id="wrap"><ul id="log"></ul><input id="t" placeholder="메시지"></div>
+<script>
+wrap.addEventListener('keydown', (e) => { if (e.isComposing) e.stopPropagation(); }, true);
+t.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !t.value) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+});
+</script>

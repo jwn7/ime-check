@@ -1,0 +1,5 @@
+[
+  {"page":"reply-two-ok","expect":"ok","why":"한 번만 보내진다. 답은 두 가지 가운데 하나다."},
+  {"page":"reply-three-ok","expect":"ok","why":"한 번만 보내진다. 답은 세 가지 가운데 하나다."},
+  {"page":"hint-two-ok","expect":"ok","why":"한 번만 보내진다. 도움말은 치기 시작할 때 둘 가운데 하나가 나온다."}
+]

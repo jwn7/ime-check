@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Backspace deletes the last tag while a syllable is still being erased</title>
+<span id="tags"><b>#서울</b> <b>#부산</b></span> <input id="t" placeholder="태그">
+<script>
+let draft = '';
+const sync = (e) => { if (!e.isComposing) draft = t.value; };
+t.addEventListener('input', sync);
+t.addEventListener('compositionend', sync);
+t.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !draft) tags.lastElementChild?.remove(); });
+</script>

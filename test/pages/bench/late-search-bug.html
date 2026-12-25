@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>멈춘 지 0.4초 뒤에 서버에서 찾는다. 조합 중이면 건너뛴다</title>
+<input id="q" type="search" placeholder="상품 검색"><p id="out">검색어를 넣어 주세요</p>
+<script>
+let timer;
+q.addEventListener('input', (e) => {
+  if (e.isComposing) return;
+  clearTimeout(timer);
+  const word = q.value;
+  timer = setTimeout(async () => {
+    await fetch(`/form.html?q=${encodeURIComponent(word)}`);
+    out.textContent = `"${word}" 결과 0건`;
+  }, 400);
+});
+</script>

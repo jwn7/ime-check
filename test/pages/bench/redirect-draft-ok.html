@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>다른 주소에서 넘어온다. 쓰던 글을 되살리고 바르게 막았다</title>
+<ul id="log"></ul><textarea id="t" placeholder="메모"></textarea>
+<script>
+t.value = localStorage.getItem('memo') ?? '';
+t.addEventListener('input', () => localStorage.setItem('memo', t.value));
+t.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+  e.preventDefault();
+  if (!t.value) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+});
+</script>

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>fills in the rest of the word on every input, even while composing</title>
+<input id="q" placeholder="인사말">
+<script>
+const words = ['안녕하세요 여러분', '안녕히 가세요'];
+q.oninput = () => {
+  const typed = q.value;
+  const hit = typed && words.find((w) => w.startsWith(typed));
+  if (!hit) return;
+  q.value = hit;
+  q.setSelectionRange(typed.length, hit.length);
+};
+</script>

@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Enter picks a person from a popup in a rich text box</title>
+<div id="t" contenteditable aria-label="댓글" style="border:1px solid;min-height:20px"></div><ul id="pop" hidden><li>안녕하세요님</li><li>안나님</li></ul>
+<script>
+t.oninput = () => { pop.hidden = !t.textContent.startsWith('안'); };
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || pop.hidden) return;
+  e.preventDefault();
+  t.textContent = `@${pop.firstChild.textContent} `;
+  pop.hidden = true;
+};
+</script>

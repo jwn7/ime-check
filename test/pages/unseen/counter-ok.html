@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>length counter that follows composition</title>
+<textarea id="t" maxlength="20" placeholder="소개"></textarea><p id="n">0/20</p>
+<script>
+t.addEventListener('input', () => { n.textContent = `${t.value.length}/20`; });
+</script>

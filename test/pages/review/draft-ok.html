@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>쓰던 글을 저장해 두었다 되살린다</title>
+<ul id="log"></ul><textarea id="t" placeholder="메시지"></textarea>
+<script>
+t.value = localStorage.draft || sessionStorage.draft || '';
+t.oninput = () => { localStorage.draft = sessionStorage.draft = t.value; };
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || !t.value) return;
+  e.preventDefault();
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = localStorage.draft = sessionStorage.draft = '';
+};
+</script>

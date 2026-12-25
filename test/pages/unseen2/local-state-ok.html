@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>keeps its own copy, updated on input and on compositionend</title>
+<ul id="log"></ul><input id="t" placeholder="메시지"><button id="send" disabled>보내기</button>
+<script>
+let text = '';
+const sync = (e) => { if (e.type === 'input' && e.isComposing) return; text = t.value; send.disabled = !text; };
+t.addEventListener('input', sync);
+t.addEventListener('compositionend', sync);
+const go = () => { if (!text) return; log.append(Object.assign(document.createElement('li'), { textContent: text })); t.value = text = ''; send.disabled = true; };
+send.onclick = go;
+t.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) go(); });
+</script>

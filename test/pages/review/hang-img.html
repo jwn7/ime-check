@@ -1,0 +1,3 @@
+<!doctype html><html lang=ko><meta charset=utf-8><title>끝나지 않는 그림이 있는 채팅. 막아 두었다</title><style>body{font:16px sans-serif}.on{background:#cde}</style><body><h1>채팅</h1><img src="/hang"><ul id=log></ul><textarea id=t placeholder="메시지"></textarea><script>const post=(p,b)=>fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const N='x';const $=s=>document.querySelector(s); const add=(t)=>{const li=document.createElement('li');li.textContent=t;$('#log').append(li)};
+ $('#t').addEventListener('keydown',e=>{if (e.isComposing || e.keyCode === 229) return; if(e.key!=='Enter'||e.shiftKey)return; e.preventDefault(); const v=$('#t').value.trim(); if(!v)return; $('#t').value=''; send(v)});
+ const send=v=>add(v);</script>

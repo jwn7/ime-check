@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>치고 나면 그때부터 숫자가 저절로 오른다. 조합하며 치면 다른 숫자에서 시작한다</title>
+<textarea id="t" placeholder="메모"></textarea><p id="ago">아직 쓰지 않음</p>
+<script>
+let n;
+t.oninput = (e) => {
+  if (n === undefined) { n = 0; setInterval(() => { ago.textContent = `${++n}번 셈`; }, 900); }
+  if (e.isComposing) n = 50;
+  ago.textContent = `${n}번 셈`;
+};
+</script>

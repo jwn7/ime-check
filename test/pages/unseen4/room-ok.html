@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Enter 로 다음 칸에 가고, 마지막 칸에서 등록한다. 방 이름은 무작위로 제안한다</title>
+<p>추천 이름: <i id="idea"></i></p>
+<div id="f"><input aria-label="방 이름"><input aria-label="비밀번호 힌트"><button id="go">만들기</button></div><p id="out"></p>
+<script>
+idea.textContent = ['푸른 하늘', '조용한 숲', '하얀 요트', '느린 거북이'][Math.floor(Math.random() * 4)];
+const all = [...f.children];
+f.onkeydown = (e) => {
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key !== 'Enter' || e.target.localName !== 'input') return;
+  e.preventDefault();
+  all[all.indexOf(e.target) + 1].focus();
+};
+go.onclick = () => { out.textContent = `${all[0].value} 방을 만들었어요`; };
+</script>

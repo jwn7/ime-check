@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><title>글자를 넣으면 빠져나오지 못하는 반복에 갇힌다</title>
+<input id="t" placeholder="전화번호">
+<script>t.addEventListener('input', () => { while (t.value && !/^\d+$/.test(t.value)) t.dataset.dirty = '1'; });</script>

@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Enter moves to the next field, with a guard</title>
+<input id="a" placeholder="성"><input id="b" placeholder="이름"><p id="out"></p>
+<script>
+a.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) b.focus(); };
+b.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) out.textContent = `${a.value}${b.value} 님`; };
+</script>

@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>숫자가 아닌 키만 막는 인증번호. 한글은 들어가고 다음 칸으로 넘어간다</title>
+<p>문자로 받은 번호 네 자리</p>
+<div id="box"><input type="tel" maxlength="1" aria-label="첫째"><input type="tel" maxlength="1" aria-label="둘째"><input type="tel" maxlength="1" aria-label="셋째"><input type="tel" maxlength="1" aria-label="넷째"></div>
+<button id="ok" disabled>확인</button>
+<script>
+const cells = [...box.children];
+cells.forEach((c, i) => {
+  c.addEventListener('keydown', (e) => { if (e.key.length === 1 && !/\d/.test(e.key)) e.preventDefault(); });
+  c.addEventListener('input', () => {
+    ok.disabled = cells.some((x) => !x.value);
+    if (c.value) cells[i + 1]?.focus();
+  });
+  c.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !c.value) cells[i - 1]?.focus(); });
+});
+</script>

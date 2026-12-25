@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>이름을 쓰면 신청 단추가 켜지고, 보내면 무작위 접수 번호가 나온다</title>
+<form id="f">
+  <label>이름 <input id="who" name="who" required></label>
+  <label>반 <select name="room"><option>가 반<option>나 반</select></label>
+  <label><input type="checkbox" name="lunch" checked> 점심도 먹을래요</label>
+  <button id="go" disabled>신청</button>
+</form>
+<p id="done"></p>
+<script>
+who.oninput = () => { go.disabled = !who.value.trim(); };
+f.onsubmit = (e) => {
+  e.preventDefault();
+  go.disabled = true;
+  go.textContent = '보내는 중';
+  setTimeout(() => {
+    done.textContent = `${who.value}님, 접수되었습니다. 번호 ${Math.random().toString(36).slice(2, 8)}`;
+    go.textContent = '신청';
+    f.reset();
+  }, 120);
+};
+</script>

@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>the highlighted row is only a class name</title>
+<style>.is-active { background: gold; }</style>
+<input id="q" placeholder="명령"><div id="menu"><a class="row">새 문서</a><a class="row">열기</a><a class="row">저장</a></div>
+<script>
+let at = -1;
+const rows = document.querySelectorAll('.row');
+document.addEventListener('keydown', (e) => {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (!step) return;
+  at = (at + step + rows.length) % rows.length;
+  rows.forEach((r, i) => r.classList.toggle('is-active', i === at));
+}, true);
+</script>

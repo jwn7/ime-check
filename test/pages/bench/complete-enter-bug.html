@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Enter picks the first suggestion, no guard</title>
+<span id="picked"></span><input id="q" placeholder="도시"><ul id="list"></ul>
+<script>
+const cities = ['서울', '서울숲', '부산', '대구'];
+const hits = () => (q.value ? cities.filter((c) => c.startsWith(q.value)) : []);
+const draw = () => { list.replaceChildren(...hits().map((c) => Object.assign(document.createElement('li'), { textContent: c }))); };
+q.oninput = draw;
+q.onkeydown = (e) => {
+  if (e.key !== 'Enter' || !hits().length) return;
+  picked.textContent += `[${hits()[0]}]`;
+  q.value = '';
+  draw();
+};
+</script>

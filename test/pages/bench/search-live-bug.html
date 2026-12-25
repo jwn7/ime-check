@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>skips input while composing and never catches up</title>
+<input id="q" type="search" placeholder="검색"><p id="out"></p>
+<script>
+q.oninput = (e) => { if (!e.isComposing) out.textContent = `"${q.value}" 검색 결과`; };
+</script>

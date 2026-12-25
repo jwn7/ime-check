@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>guarded chat with a random id and a message that goes away</title>
+<ul id="log"></ul><div id="toast"></div><textarea id="t" placeholder="메시지"></textarea>
+<script>
+t.addEventListener('keydown', (e) => {
+  if (e.isComposing || e.keyCode === 229 || e.key !== 'Enter') return;
+  e.preventDefault();
+  if (!t.value) return;
+  const li = Object.assign(document.createElement('li'), { textContent: `${t.value} ${Math.random().toString(36).slice(2, 8)}` });
+  log.append(li);
+  t.value = '';
+  toast.textContent = '보냈어요';
+  setTimeout(() => { toast.textContent = ''; }, 700);
+});
+</script>

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>ArrowDown moves in the list even while composing</title>
+<input id="q" role="combobox" aria-expanded="true" aria-controls="list" placeholder="메뉴">
+<ul id="list" role="listbox"><li role="option">하나</li><li role="option">둘</li><li role="option">셋</li><li role="option">넷</li></ul>
+<script>
+let at = -1;
+q.onkeydown = (e) => {
+  if (e.key !== 'ArrowDown') return;
+  e.preventDefault();
+  at = Math.min(at + 1, list.children.length - 1);
+  [...list.children].forEach((li, i) => { li.setAttribute('aria-selected', i === at); });
+};
+</script>

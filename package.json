@@ -1,0 +1,16 @@
+{
+  "name": "ime-check",
+  "version": "0.1.0",
+  "description": "Finds Korean, Japanese and Chinese IME bugs in web apps by typing into a real browser: Enter that sends half a word, characters that double or vanish.",
+  "type": "module",
+  "bin": { "ime-check": "bin/ime-check.js" },
+  "exports": "./src/index.js",
+  "files": ["bin", "src", "README.md", "README.ko.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test --test-concurrency=1 test/*.test.js", "bench": "node test/bench.js" },
+  "keywords": ["ime", "korean", "japanese", "chinese", "cjk", "hangul", "composition", "isComposing", "testing", "input"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/jwn7/ime-check.git" },
+  "homepage": "https://github.com/jwn7/ime-check#readme",
+  "bugs": "https://github.com/jwn7/ime-check/issues"
+}

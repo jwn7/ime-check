@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>글자 수를 워커가 0.3초 뒤에 센다</title>
+<textarea id="t" placeholder="소개 글"></textarea><p>글자 수 <b id="n">0</b></p>
+<script>
+const counter = new Worker(URL.createObjectURL(new Blob([`
+  let timer;
+  onmessage = (e) => { clearTimeout(timer); timer = setTimeout(() => postMessage([...e.data].length), 300); };
+`], { type: 'text/javascript' })));
+counter.onmessage = (e) => { n.textContent = e.data; };
+t.addEventListener('input', () => counter.postMessage(t.value));
+</script>

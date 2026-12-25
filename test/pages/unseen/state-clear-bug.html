@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>clears the field a moment later, the way a state library does</title>
+<div id="log"></div><input id="t" placeholder="댓글">
+<script>
+const state = { draft: '', sent: [] };
+const render = () => { log.textContent = state.sent.join(' / '); if (t.value !== state.draft) t.value = state.draft; };
+t.oninput = () => { state.draft = t.value; };
+t.addEventListener('keydown', (e) => {
+  if (e.code !== 'Enter' || !state.draft) return;
+  state.sent.push(state.draft);
+  state.draft = '';
+  setTimeout(render);
+});
+</script>

@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>trims when the field loses focus</title>
+<input id="t" placeholder="이름"><button>다음</button>
+<script>
+t.onblur = () => { t.value = t.value.trim(); };
+</script>

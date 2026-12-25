@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>남은 시간이 줄어드는 퀴즈. 글자를 정하는 Enter 에 답이 제출된다</title>
+<p id="left">남은 시간 60.0초</p><p>수도는?</p><input id="t" placeholder="답"><p id="msg"></p>
+<script>
+const start = Date.now();
+setInterval(() => { left.textContent = `남은 시간 ${(60 - (Date.now() - start) / 1000).toFixed(1)}초`; }, 100);
+t.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || t.disabled) return;
+  t.disabled = true;
+  msg.textContent = '답을 냈어요';
+});
+</script>

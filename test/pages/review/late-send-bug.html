@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>0.5초 뒤에 보낸다. 막지 않았다</title>
+<input id="t" placeholder="메시지"><ul id="log"></ul>
+<script>
+const worker = new URLSearchParams(location.search).has('worker')
+  && new Worker(URL.createObjectURL(new Blob(['onmessage = (e) => setTimeout(() => postMessage(e.data), 500)'])));
+const add = (v) => log.append(Object.assign(document.createElement('li'), { textContent: v }));
+if (worker) worker.onmessage = (e) => add(e.data);
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || !t.value) return;
+  const v = t.value;
+  if (worker) worker.postMessage(v); else setTimeout(() => add(v), 500);
+};
+</script>

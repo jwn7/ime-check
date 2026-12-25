@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>검색을 미뤘다 한다. 조합 중이면 건너뛴다</title>
+<input id="t" placeholder="검색"><p id="out"></p>
+<script>
+const wait = Number(new URLSearchParams(location.search).get('wait'));
+let timer;
+t.oninput = (e) => {
+  if (e.isComposing) return;
+  clearTimeout(timer);
+  const v = t.value;
+  timer = setTimeout(() => { out.textContent = `"${v}" 검색 결과`; }, wait);
+};
+</script>

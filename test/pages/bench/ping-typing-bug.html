@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>키마다 입력 중이라고 알린다. 보내기는 막지 않았고 화면에는 티가 나지 않는다</title>
+<textarea id="t" placeholder="메시지"></textarea>
+<script>
+t.addEventListener('keydown', () => { navigator.sendBeacon('/presence', JSON.stringify({ room: 7, typing: true })); });
+t.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  if (!t.value) return;
+  fetch('/messages', { method: 'POST', body: JSON.stringify({ text: t.value }) });
+  t.value = '';
+});
+</script>

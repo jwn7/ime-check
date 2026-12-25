@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><p>새 창</p>
+<script>
+const post = `/leak/${location.search.slice(1)}`;
+fetch(post, { method: 'POST', body: 'open' });
+addEventListener('pagehide', () => navigator.sendBeacon(post, 'close'));
+</script>

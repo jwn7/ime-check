@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>chat box drawn later, with a guard</title>
+<input placeholder="검색"><ul id="log"></ul><div id="app">불러오는 중</div>
+<script>
+setTimeout(() => {
+  app.innerHTML = '<textarea id="t" placeholder="메시지"></textarea>';
+  t.onkeydown = (e) => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    if (!t.value) return;
+    log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+    t.value = '';
+  };
+}, 900);
+</script>

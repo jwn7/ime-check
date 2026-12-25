@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>textarea in a form, Enter submits the form</title>
+<form id="f"><textarea id="t" name="t" placeholder="할 일"></textarea></form><ol id="log"></ol>
+<script>
+f.onsubmit = (e) => {
+  e.preventDefault();
+  if (!t.value.trim()) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  f.reset();
+};
+t.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } };
+</script>

@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>skips input while composing and catches up at the end</title>
+<input id="q" type="search" placeholder="검색"><p id="out"></p>
+<script>
+const show = (e) => { if (!e.isComposing) out.textContent = `"${q.value}" 검색 결과`; };
+q.addEventListener('input', show);
+q.addEventListener('compositionend', show);
+</script>

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>saves the draft on every input, with a guard on Enter</title>
+<ul id="log"></ul><textarea id="t" placeholder="메시지"></textarea>
+<script>
+t.oninput = () => { fetch('/draft', { method: 'POST', body: t.value }); };
+t.onkeydown = (e) => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  e.preventDefault();
+  if (!t.value) return;
+  log.append(Object.assign(document.createElement('li'), { textContent: t.value }));
+  t.value = '';
+};
+</script>

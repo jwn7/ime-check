@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>열 때마다 문제가 다르고, 틀리면 무작위로 격려한다</title>
+<p id="q"></p><input id="t" placeholder="답"><p id="r"></p><p>맞힌 수 <span id="n">0</span></p>
+<script>
+const quiz = [['우리나라의 수도는?', '서울'], ['바다에 사는 가장 큰 동물은?', '고래'], ['겨울 다음 계절은?', '봄']];
+const [ask, answer] = quiz[Math.floor(Math.random() * 3)];
+q.textContent = ask;
+t.addEventListener('keydown', (e) => {
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key !== 'Enter') return;
+  const right = t.value.trim() === answer;
+  r.textContent = right ? '맞았어요!' : ['아쉬워요', '다시 해 볼까요?', '거의 다 왔어요'][Math.floor(Math.random() * 3)];
+  if (right) n.textContent = +n.textContent + 1;
+  t.select();
+});
+</script>

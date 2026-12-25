@@ -1,0 +1,20 @@
+[
+  {"page":"greeting-ok","expect":"ok","why":"인사말과 날씨는 열 때마다 다르지만 조합 중인 키는 무시한다."},
+  {"page":"picks-ok","expect":"ok","why":"추천 글의 수와 순서가 늘 다르다. 댓글은 한 번만 달린다."},
+  {"page":"otp-ok","expect":"ok","why":"숫자가 아니면 조합이 끝날 때 지우고, 숫자일 때만 다음 칸으로 간다."},
+  {"page":"tags-ok","expect":"ok","why":"조합이 끝난 뒤에 쉼표에서 자르고, 조합 중인 Enter 와 Backspace 는 무시한다."},
+  {"page":"apply-ok","expect":"ok","why":"단추는 조합 중에도 켜지고, 폼은 브라우저가 보낸다. 접수 번호는 무작위다."},
+  {"page":"phone-ok","expect":"ok","why":"조합이 끝날 때 숫자가 아닌 글자를 지운다. 메일 칸은 보지 않았다고 말해야 한다."},
+  {"page":"diary-ok","expect":"ok","why":"치는 대로 저장하므로 마지막 글자까지 간다. 다른 창이 저장한 글이 처음부터 들어 있을 수 있다."},
+  {"page":"bot-ok","expect":"ok","why":"폼은 브라우저가 보내므로 조합 중에는 가지 않는다. 답은 무작위다."},
+  {"page":"quiz-ok","expect":"ok","why":"문제와 격려하는 말이 무작위다. 조합 중인 키는 무시한다."},
+  {"page":"todo-ok","expect":"ok","why":"색과 번호가 무작위다. 조합 중인 키는 무시한다."},
+  {"page":"room-ok","expect":"ok","why":"진짜 Enter 에 한 칸만 간다."},
+  {"page":"greeting-bug","expect":"bug","why":"\"요\" 가 한 번 더 간다."},
+  {"page":"otp-bug","expect":"bug","why":"숫자만 받는 칸에 한글이 들어간다."},
+  {"page":"apply-bug","expect":"bug","why":"한글 이름을 다 쳐도 신청 단추가 켜지지 않는다."},
+  {"page":"bot-bug","expect":"bug","why":"\"요\" 가 한 번 더 간다."},
+  {"page":"rows-bug","expect":"bug","why":"Enter 한 번에 줄이 둘 는다. 일본어에서는 글자만 정해도 는다."},
+  {"page":"size-bug","expect":"bug","why":"다른 후보를 고르는 화살표에 크기가 바뀐다."},
+  {"page":"diary-bug","expect":"bug","why":"마지막 글자가 서버에 저장되지 않는다."}
+]

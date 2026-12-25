@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Enter 에 이름표를 새 창에 그리고 잠시 뒤 닫는다. 바르게 막았다</title>
+<input id="who" placeholder="이름표에 넣을 이름"><p id="done"></p>
+<script>
+let n = 0;
+who.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || !who.value) return;
+  const w = window.open('', '_blank', 'width=300,height=200');
+  if (w) {
+    w.document.body.textContent = who.value;
+    setTimeout(() => w.close(), 600);
+  }
+  done.textContent = `${++n}장 뽑음`;
+  who.value = '';
+});
+</script>

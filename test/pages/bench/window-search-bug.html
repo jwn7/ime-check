@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Enter 를 누르면 새 창에서 찾는다. 막지 않았다</title>
+<input id="q" placeholder="지도에서 찾기">
+<script>
+q.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && q.value) window.open(`/form.html?place=${encodeURIComponent(q.value)}`, '_blank', 'noopener');
+});
+</script>

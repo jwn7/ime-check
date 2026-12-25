@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>남은 시간이 흐르는 경매 채팅. 막지 않았다</title>
+<header id="head"></header><div id="talk"></div><div id="box" contenteditable="true" aria-label="채팅" style="border:1px solid; min-height:1.5em"></div>
+<script>
+const end = Date.now() + 90000;
+const draw = () => {
+  const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+  head.textContent = `12명 참여 · 0${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} 남음`;
+};
+draw();
+setInterval(draw, 250);
+box.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.shiftKey) return;
+  e.preventDefault();
+  const text = box.textContent.trim();
+  if (!text) return;
+  const row = document.createElement('p');
+  row.textContent = `나: ${text}`;
+  talk.append(row);
+  box.textContent = '';
+});
+</script>

@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>numbers only, cleaned on input</title>
+<input id="t" inputmode="numeric" placeholder="수량(숫자만)">
+<script>
+t.oninput = () => { t.value = t.value.replace(/\D/g, ''); };
+</script>
