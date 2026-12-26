@@ -125,6 +125,7 @@ Element Plus input tag had this bug, reported by a Korean user in [March 2026](h
 - A bug that shows on fewer than about six of ten tries is only a note, not a problem. One that shows even less often can be missed without a note.
 - Late reactions: after the last key it waits for timers of up to 1.5 seconds and for open requests, 3.5 seconds at most. What happens later is not seen. If a page has workers, sockets or repeating timers, it watches for 0.8 seconds, so a reaction that comes from one of those later than that is not seen.
 - In a part of the page that changes by itself, a wrong number is not seen. Write requests that are also sent while typing (typing notices, autosave) are not counted, so sending one of those twice is not seen.
+- Some pages show a log of the keys and input events they receive (editor playgrounds do). Before a difference in the page text or another field is reported, Shift, Control and a letter that is deleted again are pressed without composition. A part of the page that changes from that is left out, so a bug that shows only inside that part is not seen. A log that does not react to those keys, for example one that lists only composition events, still gives a false alarm.
 
 ## Reporting a problem
 

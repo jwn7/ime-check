@@ -261,10 +261,37 @@ const findTicks = (o, seen, times = 0) => {
 };
 
 /**
- * 새 창에서 한 가지 방법으로 치고, 치기 전(start)과 끝난 뒤의 모습을 돌려준다.
- * watch 를 주면 그 뒤로 저절로 바뀌는 곳을 찾아 적어 둔다. swaps 를 주면 커서를 둔 칸이 새 칸으로 바뀌기를 기다렸다가 새 칸에 친다.
+ * 글을 바꾸지 않는 키를 하나 누른 앞(from)과 뒤(to)를 견줘, 그 키에 바뀐 자리를 echoes 에 적는다. 누른 키를 적어 보여 주는 기록 창이 그렇다.
+ * 기록이 줄마다 요소 하나이면 키마다 줄이 는다. 새 줄은 형제들과 한 묶음으로 rows 에 세어 둔다.
+ * 숫자만 바뀐 것은 시계일 수 있어 적지 않는다.
  */
-async function run(chrome, url, o, field, act, watch, swaps) {
+const findEchoes = (echoes, rows, from, to) => {
+  for (const [k, a, b] of [['page', from.parts, to.parts], ['others', from.others, to.others]]) {
+    const old = new Map(a);
+    const paths = [...old.keys()];
+    const grown = new Set();
+    for (const [p, t] of b) {
+      if (old.has(p)) { if (bare(old.get(p)) !== bare(t)) echoes.add(`${k} ${p}`); continue; }
+      echoes.add(`${k} ${p}`);
+      // 새로 생긴 요소가 어디부터인지 찾고, 같은 이름의 형제가 전부터 있었으면 목록에 줄이 는 것이다.
+      let up = '';
+      for (const s of p.slice(1).split('>')) {
+        const here = `${up}>${s}`;
+        if (paths.some((q) => q === here || q.startsWith(`${here}>`))) { up = here; continue; }
+        const row = `${up}>${s.match(/^[^[#]+/)[0]}`;
+        if (paths.some((q) => q.startsWith(`${row}[`) || q.startsWith(`${row}#`))) grown.add(`${k} ${row}`);
+        break;
+      }
+    }
+    for (const r of grown) rows.set(r, (rows.get(r) ?? 0) + 1);
+  }
+};
+
+/**
+ * 새 창에서 한 가지 방법으로 치고, 치기 전(start)과 끝난 뒤의 모습을 돌려준다.
+ * watch 를 주면 그 뒤로 저절로 바뀌는 곳을 찾아 적어 둔다. nudges 를 주면 그 뒤로 하나씩 더 해 보고 그때마다의 모습을 nudged 로 돌려준다. swaps 를 주면 커서를 둔 칸이 새 칸으로 바뀌기를 기다렸다가 새 칸에 친다.
+ */
+async function run(chrome, url, o, field, act, { watch, nudges = [], swaps } = {}) {
   const tab = await open(chrome, url, o, field.total);
   try {
     const start = await tab.snapshot();
@@ -281,7 +308,9 @@ async function run(chrome, url, o, field, act, watch, swaps) {
       for (let i = 0; i < 3; i++) { await sleep(WATCH / 3); seen.push((await tab.snapshot()).parts); }
       findTicks(o, seen);
     }
-    return { ...s, start };
+    const nudged = [];
+    for (const nudge of nudges) { await nudge(tab.page); await tab.settle(); nudged.push(await tab.snapshot()); }
+    return { ...s, start, nudged };
   } finally { await tab.page.close(); }
 }
 
@@ -315,14 +344,14 @@ async function checkField(chrome, url, o, field) {
   // 빨리 친 쪽과 늦게 친 쪽의 끝이 달라 헛짚고, 친 글이 안 보여 진짜 버그는 놓친다. 그런 화면에서는 다 바뀐 다음에 친다.
   // 끝났을 때 칸이 사라졌으면 커서만 두어도 사라지는지 한 번 본다. 아니면 키 때문에 사라진 것이므로 그대로 견준다.
   let swaps;
-  const go = async (name, watch) => {
+  const go = async (name, more) => {
     if (frozen) throw frozen;
     try {
       const known = await swaps;
-      const r = await run(chrome, url, o, field, acts[name], watch, known);
+      const r = await run(chrome, url, o, field, acts[name], { ...more, swaps: known });
       if (known || r?.value !== GONE) return r;
       swaps ??= run(chrome, url, o, field, () => {}).then((s) => s?.value === GONE);
-      return await swaps ? await run(chrome, url, o, field, acts[name], watch, true) : r;
+      return await swaps ? await run(chrome, url, o, field, acts[name], { ...more, swaps: true }) : r;
     } catch (e) { if (e.code === 'NO_ANSWER') frozen = e; throw e; }
   };
   const runs = {}; // 방법마다 해 본 것들
@@ -353,7 +382,11 @@ async function checkField(chrome, url, o, field) {
   const once = new Map();
   // 저절로 바뀐 자리(text)와 저절로 생기고 사라지는 자리(lists). 같은 방법을 되풀이했는데 다르면 앱이 저절로 하는 일이다.
   const noise = { text: new Set(), lists: new Set() };
-  const noisy = (k, p) => noise.lists.has(`${k} ${list(p)}`) || noise.text.has(`${k} ${p}`) || (k === 'page' && o.moving.has(p));
+  // 받은 입력 신호를 적어 보여 주는 자리. 한글은 신호의 수와 종류가 달라 그 글이 늘 다르다. 버그가 아니다.
+  const echoes = new Set();
+  const rows = new Map();
+  const echo = (k, p) => echoes.has(`${k} ${p}`) || [...rows].some(([r, n]) => n > 1 && (`${k} ${p}`.startsWith(`${r}[`) || `${k} ${p}`.startsWith(`${r}#`)));
+  const noisy = (k, p) => echo(k, p) || noise.lists.has(`${k} ${list(p)}`) || noise.text.has(`${k} ${p}`) || (k === 'page' && o.moving.has(p));
   const places = (k, rs) => new Set(rs.flatMap((r) => [...r.at[k].keys()]));
   /** 한 자리의 글. old 는 치기 전 그대로라는 뜻이다. 열 때마다 다른 글도 그대로 있으면 같은 것으로 본다. */
   const spot = (r, k, p) => { const now = r.at[k].get(p); return { now, old: now !== undefined && now === r.before[k].get(p) }; };
@@ -403,7 +436,7 @@ async function checkField(chrome, url, o, field) {
         put(k, as.map(one), bs.map(one));
         continue;
       }
-      const calm = ![...noise.text, ...noise.lists].some((n) => n.startsWith(`${k} `)) && !(k === 'page' && (o.ticks.size || o.moving.size || moved));
+      const calm = ![...noise.text, ...noise.lists, ...echoes].some((n) => n.startsWith(`${k} `)) && !(k === 'page' && (o.ticks.size || o.moving.size || moved));
       if (!calm) shaky.add(k);
       // 저절로 바뀌는 곳이 없으면 화면 글을 통째로 견준다.
       if (k === 'page' && calm && same(as.map((r) => r.page))) {
@@ -429,7 +462,7 @@ async function checkField(chrome, url, o, field) {
       }
       // 자리로 짝지을 수 없는 곳이 있으면, 치고 나서 바뀐 글에 친 글자가 몇 번 나오는지도 본다.
       if (k === 'page' && !all.page && shaky.has(k)) {
-        const shows = (r) => ({ now: [...r.at.page.keys()].filter((p) => !o.moving.has(p) && !noise.text.has(`page ${p}`) && !spot(r, k, p).old).map((p) => pieces(r.at.page.get(p))).filter(Boolean).join(' ') });
+        const shows = (r) => ({ now: [...r.at.page.keys()].filter((p) => !o.moving.has(p) && !noise.text.has(`page ${p}`) && !echo('page', p) && !spot(r, k, p).old).map((p) => pieces(r.at.page.get(p))).filter(Boolean).join(' ') });
         if (same(as.map((r) => shows(r).now))) put('pieces', as.map(shows), bs.map(shows), undefined, 'page');
       }
     }
@@ -442,6 +475,21 @@ async function checkField(chrome, url, o, field) {
    * redo 는 기준을 다시 할 때 섞어 쓸 방법이다. 글은 같고 입력 신호 수만 다르게 치면(typo) 신호를 세는 화면도 가려낸다.
    */
   const watched = new Map();
+  /**
+   * 한 방법으로 친 뒤 아무 일도 하지 않는 키를 눌러, 그 키에도 바뀌는 자리를 찾는다. 조합하지 않고 친 쪽에서만 해 본다.
+   * 글만 친 화면(keys)에서는 한 글자를 더 쳤다 지워 보기도 한다. 글이 바뀐 신호만 적는 곳이 있다. 칸의 글이 그대로 돌아왔을 때만 믿는다.
+   */
+  const nudged = new Map();
+  const listen = (name) => nudged.get(name) ?? nudged.set(name, (async () => {
+    const retype = (p) => erasePlain(p, text);
+    const [shift, control] = [KEYS.shift, KEYS.control].map((k) => (p) => press(p, k));
+    const r = await go(name, { nudges: name === 'keys' ? [shift, retype, control, retype] : [shift, control] });
+    let last = r;
+    for (const now of r?.nudged ?? []) {
+      if (now.value === last.value && now.url === last.url) findEchoes(echoes, rows, last, now);
+      last = now;
+    }
+  })()).get(name);
   const compare = async (id, base, act, only, redo = base, least = 1) => {
     const names = (n) => (n % 2 || redo === base ? [redo, redo === base ? n : n >> 1] : [base, n >> 1]);
     const tries = async (count) => {
@@ -474,13 +522,19 @@ async function checkField(chrome, url, o, field) {
         return null;
       }
     };
-    const found = await search();
+    let found = await search();
     if (!found) return null;
+    // 다르다고 말하기 전에, 그 자리가 아무 일도 하지 않는 키에도 바뀌는 곳인지 본다. 그런 자리를 빼고도 다르면 문제다.
+    if (['page', 'pieces', 'others'].some((k) => k in found.changed)) {
+      await listen('keys');
+      if (echoes.size) { await listen(base); found = await search(); }
+      if (!found) return null;
+    }
     // 화면 글에서 숫자만 다르거나 친 글자와 상관없는 글이 다르면, 저절로 바뀌는 곳일 수 있다. 손을 떼고 지켜본 다음 다시 견준다.
     const { r, changed: { page } } = found;
     if (!page || (bare(page.expected) !== bare(page.actual) && pieces(page.expected + page.actual))) return found;
     const known = o.ticks.size + o.moving.size;
-    await Promise.all([[base, r.as[0]], [act, r.bs[0]]].map(([name, seen]) => seen.loose && (watched.get(name) ?? watched.set(name, go(name, true)).get(name))));
+    await Promise.all([[base, r.as[0]], [act, r.bs[0]]].map(([name, seen]) => seen.loose && (watched.get(name) ?? watched.set(name, go(name, { watch: true })).get(name))));
     return o.ticks.size + o.moving.size === known ? found : search();
   };
   /** 기준은 늘 같았고 견줄 방법은 어떤 때만 달랐던 것. 몇 번 달랐는지는 여러 자리를 모아 센다. 시간에 따라 다르게 틀리는 버그가 있다. */

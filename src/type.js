@@ -36,6 +36,8 @@ export const KEYS = {
   backspace: { key: 'Backspace', code: 'Backspace', vk: 8 },
   space: { key: ' ', code: 'Space', vk: 32, text: ' ' },
   comma: { key: ',', code: 'Comma', vk: 188, text: ',' },
+  shift: { key: 'Shift', code: 'ShiftLeft', vk: 16 },
+  control: { key: 'Control', code: 'ControlLeft', vk: 17 },
 };
 const JAMO = { key: 'Process', code: '', vk: PROCESS };
 

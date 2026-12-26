@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>받은 입력 신호를 적어 보여 주는 채팅</title>
+<!-- 편집기 연습 화면에 흔한 기록 창. 한글은 신호가 더 많고 종류도 다르므로 기록은 늘 다르다. 그것은 버그가 아니다.
+  ?as=pre|list|textarea  기록을 어디에 적나     ?last=10  마지막 몇 개만 보여 주나. 없으면 다
+  ?only=input            글이 바뀐 신호만 적는다  ?bug      조합 중인 Enter 에도 보낸다   ?bug=erase  조합 중인 Backspace 에 메시지를 지운다 -->
+<div><ul></ul></div>
+<textarea id="t" placeholder="메시지"></textarea>
+<div id="side"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const t = document.querySelector('#t');
+  const [as, last, bug] = [q.get('as') ?? 'pre', Number(q.get('last')) || Infinity, q.get('bug')];
+  // list 는 메시지 목록과 모양이 같은 자리(div > ul > li)에 적는다.
+  const side = document.querySelector('#side');
+  if (as === 'list') { side.removeAttribute('id'); side.innerHTML = '<ul></ul>'; } else side.innerHTML = as === 'pre' ? '<pre></pre>' : '<textarea readonly rows="12" cols="60"></textarea>';
+  const box = side.firstChild;
+  const lines = [];
+  const write = (what) => {
+    lines.push(as === 'list' ? what : `${lines.length + 1}. { type: ${what} }`);
+    const now = lines.slice(-last);
+    if (as === 'pre') box.textContent = now.join('\n');
+    else if (as === 'textarea') box.value = now.join('\n');
+    else box.replaceChildren(...now.map((s) => Object.assign(document.createElement('li'), { textContent: s })));
+  };
+  for (const e of q.get('only') === 'input' ? ['input'] : ['keydown', 'beforeinput', 'input', 'compositionstart', 'compositionend']) {
+    t.addEventListener(e, (ev) => write(`${e.toUpperCase()}_COMMAND${ev.inputType ? `, payload: ${ev.inputType} ${ev.data ?? ''}` : ', payload: none'}`));
+  }
+  const list = document.querySelector('ul');
+  const say = (s) => list.append(Object.assign(document.createElement('li'), { textContent: s }));
+  if (bug === 'erase') say('어제 보낸 글');
+  t.addEventListener('keydown', (e) => {
+    if (bug === 'erase' && e.key === 'Backspace' && (e.isComposing || !t.value)) list.lastChild?.remove();
+    if (e.key !== 'Enter' || (bug !== '' && (e.isComposing || e.keyCode === 229))) return;
+    e.preventDefault();
+    if (t.value) say(t.value);
+    t.value = '';
+  });
+</script>
